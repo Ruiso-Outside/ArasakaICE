@@ -8,7 +8,7 @@ const when = (iso) => { const d = new Date(iso), m = Math.round((Date.now() - d)
 const SEV = { critical: ["Grave", "skull"], high: ["Alto", "siren"], medium: ["Médio", "triangle-alert"], low: ["Baixo", "info"], info: ["Info", "info"] };
 const CAT = { invasao: ["Sinais de invasão", "fingerprint", "Coisas que um invasor ou vírus costuma deixar no PC"], brecha: ["Brechas", "lock-open", "Portas por onde alguém poderia entrar"], protecao: ["Proteção do Windows", "shield-check", "As defesas que já vêm no Windows"] };
 const VERDICT = {
-  clean: ["Nenhum sinal de invasão", "Não encontramos nada que indique que o PC foi invadido.", "#ff0000"],
+  clean: ["Nenhum sinal de invasão", "Não encontramos nada que indique que o PC foi invadido.", "#45c48a"],
   check: ["Alguns itens para conferir", "Nada grave, mas há coisas que vale olhar com calma.", "#38bdf8"],
   warn: ["Sinais suspeitos", "Há coisas que costumam aparecer em PCs invadidos. Confira os itens de risco alto.", "#f59e0b"],
   danger: ["Sinais graves de invasão", "Encontramos marcas típicas de invasão. Veja os itens graves e use o Modo emergência.", "#ef4444"],
@@ -81,7 +81,7 @@ function ring(score, color) {
 function home() {
   const L = S.st.last;
   if (!L) return `<div class="wrap"><section class="hero first"><div class="hero-ic"><i class="i i-shield"></i></div><h1>Vamos ver se o seu PC está seguro</h1>
-    <p>O Arasaka ICE procura sinais de invasão (vírus escondidos, programas que abrem sozinhos, contas estranhas, sites desviados) e brechas de segurança. Ele só olha: nada muda sem você mandar.</p>
+    <p>A Proteção procura sinais de invasão (vírus escondidos, programas que abrem sozinhos, contas estranhas, sites desviados) e brechas de segurança. Ela só olha: nada muda sem você mandar.</p>
     <div class="row center"><button class="btn primary big" data-act="scan"><i class="i i-scan-search"></i>Verificar agora</button><button class="btn big" data-act="scan-full"><i class="i i-shield-check"></i>Verificação completa</button></div>
     <p class="faint">A completa também vê as exceções do antivírus e o registro de segurança (o Windows pede permissão de administrador).</p></section></div>`;
   const v = VERDICT[L.verdict], act = active();
@@ -100,7 +100,7 @@ function home() {
     <section class="cats">${cats}</section>
     ${L.good.length ? `<section class="panel"><h3><i class="i i-circle-check"></i>Pontos fortes</h3><div class="good">${L.good.map((g) => `<span><i class="i i-check"></i>${esc(g)}</span>`).join("")}</div></section>` : ""}
     <section class="panel watchcard"><div><h3><i class="i i-radar"></i>Vigia ${S.st.prefs.watch ? `<span class="on">ligado</span>` : `<span class="off">desligado</span>`}</h3>
-      <p class="faint">${S.st.prefs.watch ? "A cada 15 minutos o Escudo confere se algo novo passou a abrir com o Windows, se apareceu conta nova, se o hosts ou o proxy mudaram, e avisa." : "Ligue para ser avisado quando algo perigoso mudar no PC."}</p></div>
+      <p class="faint">${S.st.prefs.watch ? "A cada 15 minutos a Proteção confere se algo novo passou a abrir com o Windows, se apareceu conta nova, se o hosts ou o proxy mudaram, e avisa." : "Ligue para ser avisado quando algo perigoso mudar no PC."}</p></div>
       <button class="btn sm" data-tab-go="watch">${S.st.alerts.length ? `${S.st.alerts.length} ${S.st.alerts.length === 1 ? "alerta" : "alertas"}` : "Abrir"}<i class="i i-chevron-right"></i></button></section>
   </div>`;
 }
@@ -179,7 +179,7 @@ function tools() {
         <li><b>Desconecte o PC da internet</b> (tire o cabo ou desligue o Wi-Fi). Isso corta o acesso de quem estiver controlando.</li>
         <li><b>Feche e desinstale programas de acesso remoto</b> que você não usa (AnyDesk, TeamViewer...).</li>
         <li><b>Faça a verificação offline do antivírus</b> <button class="btn sm" data-act="offline"><i class="i i-power"></i>Reiniciar e verificar</button></li>
-        <li><b>Rode a verificação completa do Escudo</b> <button class="btn sm" data-act="scan-full"><i class="i i-shield-check"></i>Verificar</button> e corrija o que aparecer.</li>
+        <li><b>Rode a verificação completa da Proteção</b> <button class="btn sm" data-act="scan-full"><i class="i i-shield-check"></i>Verificar</button> e corrija o que aparecer.</li>
         <li><b>Troque as senhas usando o celular</b> (não este PC): primeiro o e-mail, depois banco, redes sociais e jogos. Ligue a verificação em duas etapas.</li>
         <li><b>Avise o seu banco</b> se você digitou dados bancários ou viu movimentações estranhas.</li>
         <li>Se os sinais continuarem, <b>salve seus arquivos e reinstale o Windows</b> (Configurações › Sistema › Recuperação › Restaurar o PC).</li>
@@ -200,7 +200,7 @@ function history() {
 
 // ---------------------------------------------------------------- ações
 async function scan(mode) {
-  if (mode === "full" && !(await confirmBox("Verificação completa", "O Windows vai pedir permissão de administrador para o Escudo ver também:<ul><li>as exceções do antivírus (onde vírus gostam de se esconder)</li><li>o registro de segurança (contas criadas, senhas erradas pela rede, registros apagados)</li><li>a criptografia do disco e o chip de segurança (TPM)</li></ul>Nada é alterado.", "Verificar"))) return;
+  if (mode === "full" && !(await confirmBox("Verificação completa", "O Windows vai pedir permissão de administrador para a Proteção ver também:<ul><li>as exceções do antivírus (onde vírus gostam de se esconder)</li><li>o registro de segurança (contas criadas, senhas erradas pela rede, registros apagados)</li><li>a criptografia do disco e o chip de segurança (TPM)</li></ul>Nada é alterado.", "Verificar"))) return;
   busy(mode === "full" ? "Verificação completa..." : "Verificando o PC...");
   try { setState(await call("scan", mode)); S.tab = "home"; render(); } finally { busy(null); }
 }

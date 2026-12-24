@@ -17,7 +17,7 @@ const RISKY_PORTS = { 21: "FTP", 22: "SSH", 23: "Telnet", 3389: "Área de Trabal
 const age = (iso) => (iso ? (Date.now() - Date.parse(iso)) / 86400000 : Infinity);
 const short = (p) => String(p || "").replace(/^C:\\Users\\[^\\]+/i, "%PERFIL%");
 
-// opts.trusted: pastas que nunca são suspeitas (o próprio Piphin Hub, que roda o Escudo)
+// opts.trusted: pastas que nunca são suspeitas (o próprio Piphin Hub, que roda a Proteção)
 function analyze(d, opts = {}) {
   const trusted = (opts.trusted || []).map(low);
   const isTrusted = (p) => trusted.some((t) => low(p).startsWith(t));
