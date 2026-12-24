@@ -8,7 +8,7 @@ const when = (iso) => { const d = new Date(iso), m = Math.round((Date.now() - d)
 const SEV = { critical: ["Grave", "skull"], high: ["Alto", "siren"], medium: ["Médio", "triangle-alert"], low: ["Baixo", "info"], info: ["Info", "info"] };
 const CAT = { invasao: ["Sinais de invasão", "fingerprint", "Coisas que um invasor ou vírus costuma deixar no PC"], brecha: ["Brechas", "lock-open", "Portas por onde alguém poderia entrar"], protecao: ["Proteção do Windows", "shield-check", "As defesas que já vêm no Windows"] };
 const VERDICT = {
-  clean: ["Nenhum sinal de invasão", "Não encontramos nada que indique que o PC foi invadido.", "#ff0000"],
+  clean: ["Nenhum sinal de invasão", "Não encontramos nada que indique que o PC foi invadido.", "#8fdc9f"],
   check: ["Alguns itens para conferir", "Nada grave, mas há coisas que vale olhar com calma.", "#38bdf8"],
   warn: ["Sinais suspeitos", "Há coisas que costumam aparecer em PCs invadidos. Confira os itens de risco alto.", "#f59e0b"],
   danger: ["Sinais graves de invasão", "Encontramos marcas típicas de invasão. Veja os itens graves e use o Modo emergência.", "#ef4444"],
@@ -81,7 +81,7 @@ function ring(score, color) {
 function home() {
   const L = S.st.last;
   if (!L) return `<div class="wrap"><section class="hero first"><div class="hero-ic"><i class="i i-shield"></i></div><h1>Vamos ver se o seu PC está seguro</h1>
-    <p>O Arasaka ICE procura sinais de invasão (vírus escondidos, programas que abrem sozinhos, contas estranhas, sites desviados) e brechas de segurança. Ele só olha: nada muda sem você mandar.</p>
+    <p>O Escudo procura sinais de invasão (vírus escondidos, programas que abrem sozinhos, contas estranhas, sites desviados) e brechas de segurança. Ele só olha: nada muda sem você mandar.</p>
     <div class="row center"><button class="btn primary big" data-act="scan"><i class="i i-scan-search"></i>Verificar agora</button><button class="btn big" data-act="scan-full"><i class="i i-shield-check"></i>Verificação completa</button></div>
     <p class="faint">A completa também vê as exceções do antivírus e o registro de segurança (o Windows pede permissão de administrador).</p></section></div>`;
   const v = VERDICT[L.verdict], act = active();
