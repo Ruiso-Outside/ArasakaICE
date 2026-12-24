@@ -1,5 +1,7 @@
 # Proteção
 
+> **Descontinuado.** A Proteção virou a aba **Este PC** da Segurança. Quem já tem pode continuar usando, mas não saem mais versões aqui.
+
 > Antes chamado **Piphin Escudo**. Os arquivos, pastas e dados continuam com o nome antigo.
 
 Verifica se o PC tem **sinais de invasão** ou **brechas de segurança**, explica cada coisa em palavras simples e corrige com um clique (com Desfazer). Módulo da [Central](https://github.com/Ruiso-Outside/ArasakaCentral) (cerca de 120 KB).
