@@ -1,4 +1,4 @@
-# Escudo
+# Proteção
 
 > Antes chamado **Piphin Escudo**. Os arquivos, pastas e dados continuam com o nome antigo.
 
@@ -65,7 +65,7 @@ Resultado: **nota de 0 a 100**, um veredito de invasão e os **pontos fortes** d
 - **Gerador de senhas**: aleatórias ou fáceis de lembrar, com palavras em português.
 - **Antivírus**: verificação rápida, completa e **offline** (antes do Windows abrir), mais atualizar e verificar arquivos suspeitos.
 - **Modo emergência**: o passo a passo para quem acha que foi invadido ou caiu num golpe.
-- **IA**: com o Oráculo, a IA lê a última verificação e explica os problemas.
+- **IA**: com a IA local, a IA lê a última verificação e explica os problemas.
 
 ## Estrutura
 
